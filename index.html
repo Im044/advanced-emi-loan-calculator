@@ -1,350 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advanced EMI Loan Calculator</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .container {
-      max-width: 1200px;
-      width: 100%;
-    }
-    .header {
-      text-align: center;
-      color: white;
-      margin-bottom: 40px;
-    }
-    .header h1 {
-      font-size: 3em;
-      margin-bottom: 10px;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-    }
-    .header p {
-      font-size: 1.2em;
-      opacity: 0.9;
-    }
-    .main-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 30px;
-      margin-bottom: 30px;
-    }
-    .card {
-      background: white;
-      border-radius: 15px;
-      padding: 30px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-      transition: transform 0.3s ease;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-    }
-    .card h2 {
-      color: #667eea;
-      margin-bottom: 20px;
-      font-size: 1.5em;
-      border-bottom: 2px solid #667eea;
-      padding-bottom: 10px;
-    }
-    .input-group {
-      margin-bottom: 20px;
-    }
-    .input-group label {
-      display: block;
-      margin-bottom: 8px;
-      color: #333;
-      font-weight: 600;
-      font-size: 0.95em;
-    }
-    .input-group input,
-    .input-group select {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 1em;
-      transition: border-color 0.3s;
-    }
-    .input-group input:focus,
-    .input-group select:focus {
-      outline: none;
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-    }
-    .button-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .btn {
-      flex: 1;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      font-size: 1em;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
-    }
-    .btn-secondary {
-      background: #f0f0f0;
-      color: #667eea;
-    }
-    .btn-secondary:hover {
-      background: #e0e0e0;
-    }
-    .results {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-    }
-    .result-item {
-      background: #f8f9fa;
-      padding: 15px;
-      border-radius: 8px;
-      border-left: 4px solid #667eea;
-    }
-    .result-label {
-      color: #666;
-      font-size: 0.9em;
-      margin-bottom: 5px;
-    }
-    .result-value {
-      font-size: 1.8em;
-      color: #667eea;
-      font-weight: 700;
-    }
-    .amortization-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      overflow-x: auto;
-    }
-    .amortization-table th {
-      background: #667eea;
-      color: white;
-      padding: 12px;
-      text-align: left;
-      font-weight: 600;
-    }
-    .amortization-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #e0e0e0;
-    }
-    .amortization-table tr:hover {
-      background: #f8f9fa;
-    }
-    .footer {
-      text-align: center;
-      color: white;
-      margin-top: 30px;
-      opacity: 0.9;
-    }
-    @media (max-width: 768px) {
-      .main-content {
-        grid-template-columns: 1fr;
-      }
-      .results {
-        grid-template-columns: 1fr;
-      }
-      .header h1 {
-        font-size: 2em;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate monthly loan payments in rupees and explore the principal, interest, and remaining balance for each month or year.">
+  <meta name="theme-color" content="#112632">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+  <title>EMI Loan Calculator</title>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>💳 Advanced EMI Calculator</h1>
-      <p>Calculate, Compare & Manage Your Loans Effortlessly</p>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Loan planning · INR</p>
+      <h1>EMI Loan Calculator</h1>
+      <p>See your monthly payment, total interest, and when you’ll pay off your loan.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="card">Enable JavaScript in your browser to calculate loan payments.</p></noscript>
+    <div class="dashboard">
+      <section class="card" aria-labelledby="details-heading">
+        <h2 id="details-heading">Loan details</h2>
+        <form id="loan-form" novalidate>
+          <div class="field">
+            <label for="loan-amount">Loan amount (₹)</label>
+            <input id="loan-amount" type="number" inputmode="decimal" value="500000" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="interest-rate">Annual interest rate (%)</label>
+            <input id="interest-rate" type="number" inputmode="decimal" value="8.5" min="0" step="any" required>
+          </div>
+          <div class="field">
+            <label for="tenure">Loan term (years)</label>
+            <input id="tenure" type="number" inputmode="numeric" value="5" step="1" required>
+          </div>
+          <p id="form-message" class="form-message" role="alert"></p>
+          <div class="buttons">
+            <button type="submit">Calculate EMI</button>
+            <button type="button" class="secondary" id="clear-form">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card estimate" aria-labelledby="estimate-heading">
+        <h2 id="estimate-heading">Payment estimate</h2>
+        <p id="announcement" class="visually-hidden" role="status"></p>
+        <p id="results-hint">Enter loan details to see your payment estimate.</p>
+        <div id="result-data" hidden>
+          <dl class="payment">
+            <dt>Monthly EMI</dt>
+            <dd id="emi"></dd>
+            <dt>Total paid</dt>
+            <dd id="total-paid"></dd>
+          </dl>
+          <div class="cost-bar" aria-hidden="true"><span id="principal-share"></span></div>
+          <dl class="cost-legend">
+            <div>
+              <dt>Principal</dt>
+              <dd id="principal"></dd>
+            </div>
+            <div>
+              <dt>Total interest</dt>
+              <dd id="total-interest"></dd>
+              <dd id="interest-ratio"></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
     </div>
 
-    <div class="main-content">
-      <!-- Input Section -->
-      <div class="card">
-        <h2>📝 Loan Details</h2>
-        
-        <div class="input-group">
-          <label>Loan Amount (₹)</label>
-          <input type="number" id="loanAmount" placeholder="Enter loan amount" value="500000" min="0">
-        </div>
-
-        <div class="input-group">
-          <label>Annual Interest Rate (%)</label>
-          <input type="number" id="interestRate" placeholder="Enter interest rate" value="8.5" min="0" max="100" step="0.1">
-        </div>
-
-        <div class="input-group">
-          <label>Loan Tenure (Years)</label>
-          <input type="number" id="tenure" placeholder="Enter tenure" value="5" min="1" max="40">
-        </div>
-
-        <div class="input-group">
-          <label>Loan Type</label>
-          <select id="loanType">
-            <option value="home">Home Loan</option>
-            <option value="car">Car Loan</option>
-            <option value="personal">Personal Loan</option>
-            <option value="education">Education Loan</option>
+    <section id="schedule" class="card schedule" aria-labelledby="schedule-heading" hidden>
+      <div class="schedule-header">
+        <h2 id="schedule-heading">Amortization schedule</h2>
+        <div>
+          <label for="schedule-view">View</label>
+          <select id="schedule-view">
+            <option value="first-year">First 12 months</option>
+            <option value="monthly">All months</option>
+            <option value="yearly">Yearly summary</option>
           </select>
         </div>
-
-        <div class="button-group">
-          <button class="btn btn-primary" onclick="calculateEMI()">Calculate EMI</button>
-          <button class="btn btn-secondary" onclick="resetForm()">Reset</button>
-        </div>
       </div>
-
-      <!-- Results Section -->
-      <div class="card">
-        <h2>📋 Results</h2>
-        <div class="results">
-          <div class="result-item">
-            <div class="result-label">Monthly EMI</div>
-            <div class="result-value" id="emiResult">₹0</div>
-          </div>
-          <div class="result-item">
-            <div class="result-label">Total Amount</div>
-            <div class="result-value" id="totalAmount">₹0</div>
-          </div>
-          <div class="result-item">
-            <div class="result-label">Total Interest</div>
-            <div class="result-value" id="totalInterest">₹0</div>
-          </div>
-          <div class="result-item">
-            <div class="result-label">Interest %</div>
-            <div class="result-value" id="interestPercent">0%</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Amortization Schedule -->
-    <div class="card">
-      <h2>📄 Amortization Schedule (First 12 Months)</h2>
-      <div style="overflow-x: auto;">
-        <table class="amortization-table">
+      <p id="schedule-note">Estimates assume a fixed rate and equal monthly payments. Fees and prepayments are excluded. Values are rounded for display, so adding the rows may differ from the totals.</p>
+      <div id="table-scroll" class="table-scroll" tabindex="0" role="region" aria-labelledby="schedule-caption">
+        <table aria-describedby="schedule-note">
+          <caption id="schedule-caption" class="visually-hidden">First 12 months</caption>
           <thead>
             <tr>
-              <th>Month</th>
-              <th>Opening Balance</th>
-              <th>EMI</th>
-              <th>Principal</th>
-              <th>Interest</th>
-              <th>Closing Balance</th>
+              <th id="period-heading" scope="col">Month</th>
+              <th scope="col">Opening balance</th>
+              <th id="payment-heading" scope="col">EMI</th>
+              <th scope="col">Principal</th>
+              <th scope="col">Interest</th>
+              <th scope="col">Closing balance</th>
             </tr>
           </thead>
-          <tbody id="amortizationBody">
-          </tbody>
+          <tbody id="schedule-body"></tbody>
         </table>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div class="footer">
-      <p>👋 Made with ❤️ | Free, Open Source & MIT Licensed</p>
-      <p>GitHub: <a href="https://github.com/Im044/advanced-emi-loan-calculator" style="color: white; text-decoration: underline;">Im044/advanced-emi-loan-calculator</a></p>
-    </div>
-  </div>
-
-  <script>
-    function calculateEMI() {
-      const principal = parseFloat(document.getElementById('loanAmount').value) || 0;
-      const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
-      const years = parseFloat(document.getElementById('tenure').value) || 0;
-
-      if (principal <= 0 || annualRate < 0 || years <= 0) {
-        alert('Please enter valid loan details');
-        return;
-      }
-
-      const monthlyRate = annualRate / 12 / 100;
-      const numberOfPayments = years * 12;
-
-      let emi;
-      if (monthlyRate === 0) {
-        emi = principal / numberOfPayments;
-      } else {
-        emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, numberOfPayments)) /
-              (Math.pow(1 + monthlyRate, numberOfPayments) - 1);
-      }
-
-      const totalAmount = emi * numberOfPayments;
-      const totalInterest = totalAmount - principal;
-      const interestPercent = (totalInterest / principal) * 100;
-
-      // Display results
-      document.getElementById('emiResult').textContent = '₹' + emi.toFixed(2);
-      document.getElementById('totalAmount').textContent = '₹' + totalAmount.toFixed(2);
-      document.getElementById('totalInterest').textContent = '₹' + totalInterest.toFixed(2);
-      document.getElementById('interestPercent').textContent = interestPercent.toFixed(1) + '%';
-
-      // Generate amortization schedule
-      generateAmortizationSchedule(principal, monthlyRate, emi, numberOfPayments);
-    }
-
-    function generateAmortizationSchedule(principal, monthlyRate, emi, numberOfPayments) {
-      const tbody = document.getElementById('amortizationBody');
-      tbody.innerHTML = '';
-
-      let balance = principal;
-      const rowsToShow = Math.min(12, numberOfPayments);
-
-      for (let i = 1; i <= rowsToShow; i++) {
-        const openingBalance = balance;
-        const interestPayment = balance * monthlyRate;
-        const principalPayment = emi - interestPayment;
-        balance -= principalPayment;
-
-        const row = `<tr>
-          <td>${i}</td>
-          <td>₹${openingBalance.toFixed(2)}</td>
-          <td>₹${emi.toFixed(2)}</td>
-          <td>₹${principalPayment.toFixed(2)}</td>
-          <td>₹${interestPayment.toFixed(2)}</td>
-          <td>₹${Math.max(0, balance).toFixed(2)}</td>
-        </tr>`;
-        tbody.innerHTML += row;
-      }
-    }
-
-    function resetForm() {
-      document.getElementById('loanAmount').value = '';
-      document.getElementById('interestRate').value = '';
-      document.getElementById('tenure').value = '';
-      document.getElementById('emiResult').textContent = '₹0';
-      document.getElementById('totalAmount').textContent = '₹0';
-      document.getElementById('totalInterest').textContent = '₹0';
-      document.getElementById('interestPercent').textContent = '0%';
-      document.getElementById('amortizationBody').innerHTML = '';
-    }
-
-    // Calculate on page load with default values
-    window.onload = function() {
-      calculateEMI();
-    };
-  </script>
+  <footer class="wrap">
+    <p>Calculations stay in your browser.</p>
+    <nav aria-label="Project links">
+      <a href="https://github.com/Im044/advanced-emi-loan-calculator">Source on GitHub</a>
+      <a href="https://github.com/Im044/interactive-trackers-portal">Interactive Trackers Portal</a>
+    </nav>
+  </footer>
 </body>
 </html>
